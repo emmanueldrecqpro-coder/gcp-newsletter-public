@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCP Blog Digest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #202124;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            background-color: white;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .content h2 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .post {
+            border-left: 4px solid #4285f4;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #f9fafb;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            background-color: #f0f4f9;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .post-meta span {
+            margin-right: 15px;
+        }
+
+        .post-summary {
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .post-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background-color: #4285f4;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .post-link:hover {
+            background-color: #357ae8;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4285f4 0%, #357ae8 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .badge:hover {
+            opacity: 0.8;
+        }
+
+        /* Different badge colors for variety */
+        .badge-1 { background: linear-gradient(135deg, #4285f4 0%, #357ae8 100%); }
+        .badge-2 { background: linear-gradient(135deg, #34a853 0%, #2d8e47 100%); }
+        .badge-3 { background: linear-gradient(135deg, #fbbc04 0%, #f09300 100%); }
+        .badge-4 { background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%); }
+        .badge-5 { background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%); }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            padding: 30px 20px;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f9fafb;
+        }
+
+        .footer a {
+            color: #4285f4;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .no-posts {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .post {
+                padding: 15px;
+            }
+
+            .post-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📰 GCP Blog Digest</h1>
+            <p>Weekly newsletter curated from Google Cloud Platform blog</p>
+            <p>{{ issue_date }}</p>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            {% if posts %}
+                <h2>Latest Articles ({{ post_count }} posts)</h2>
+
+                {% for post in posts %}
+                <div class="post">
+                    <div class="post-title">{{ post.title }}</div>
+
+                    <div class="post-meta">
+                        {% if post.published_date %}
+                            <span>📅 {{ post.published_date }}</span>
+                        {% endif %}
+                        {% if post.author %}
+                            <span>✍️ {{ post.author }}</span>
+                        {% endif %}
+                        {% if post.reading_time %}
+                            <span>⏱️ {{ post.reading_time }} min read</span>
+                        {% endif %}
+                    </div>
+
+                    {% if post.tags %}
+                    <div class="post-tags">
+                        {% set tag_list = post.tags.split(',') if post.tags else [] %}
+                        {% for tag in tag_list %}
+                            <span class="badge badge-{{ loop.index0 % 5 + 1 }}">{{ tag.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if post.summary %}
+                    <div class="post-summary">{{ post.summary }}</div>
+                    {% endif %}
+
+                    {% if post.url %}
+                    <a href="{{ post.url }}" class="post-link">Read Full Post →</a>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-posts">
+                    <p>No new posts this week. Check back soon!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>This is an automated GCP Blog Newsletter</p>
+            <p><a href="#">Manage preferences</a> | <a href="#">Unsubscribe</a></p>
+            <p style="margin-top: 15px; opacity: 0.7;">© GCP Blog Digest. Data from cloud.google.com/blog</p>
+        </div>
+    </div>
+</body>
+</html>

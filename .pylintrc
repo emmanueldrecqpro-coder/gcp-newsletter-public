@@ -1,0 +1,27 @@
+[MASTER]
+max-attributes=7
+ignored-modules=tests
+load-plugins=pylint.extensions.docparams
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    too-few-public-methods,
+    duplicate-code,
+
+[FORMAT]
+max-line-length=127
+indent-string='    '
+
+[DESIGN]
+max-locals=15
+max-branches=12
+max-statements=50
+
+[BASIC]
+good-names=i,j,k,ex,Run,_,id,x,y,z,df,db
+
+[LOGGING]
+logging-format-style=new

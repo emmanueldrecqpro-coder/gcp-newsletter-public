@@ -1,0 +1,58 @@
+# ===== ENVIRONMENT VARIABLES (SECRETS) =====
+.env
+.env.local
+.env.*.local
+.env.prod
+# .env.example IS INTENTIONALLY NOT IGNORED - it must be committed (without secrets)
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===== Project-specific =====
+.postgreSQL/
+logs/
+*.db
+blog_posts.db
+data/
+
+# ===== Docker (local overrides, not versioned) =====
+docker.sh
+docker-compose.override.yml
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Testing (local) =====
+test_workflow.py
+
+# ===== Optional: Markdown docs (keep if sharing) =====
+LOCAL_MD/
+
+# Schema
+schema_v*.drawio
+
+# github agent
+.github/agents/
+
+# database dumps
+database-migration/
+
+# AI
+skills-lock.json
+.agents/
+
+# Newsletter HTML
+templates/newsletter_output.html
